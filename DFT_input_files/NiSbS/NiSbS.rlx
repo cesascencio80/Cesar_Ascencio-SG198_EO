@@ -1,0 +1,56 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'NiSbS'
+/
+&SYSTEM
+	ibrav=0
+	nat=12
+	ntyp=3
+	ecutwfc= 112
+	ecutrho= 896
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+5.9339900017         0.0000000000         0.0000000000
+0.0000000000         5.9339900017         0.0000000000
+0.0000000000         0.0000000000         5.9339900017
+
+ATOMIC_SPECIES
+Ni 58.693      Ni.rel-pbe-spn-kjpaw_psl.1.0.0.UPF
+Sb 121.76      Sb.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+S  32.065      S.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Ni     0.479633987         0.979633987         0.520366013
+Ni     0.979633987         0.520366013         0.479633987
+Ni     0.520366013         0.479633987         0.979633987
+Ni     0.020366000         0.020366000         0.020366000
+Sb     0.131582007         0.631582022         0.868417978
+Sb     0.631582022         0.868417978         0.131582007
+Sb     0.868417978         0.131582007         0.631582022
+Sb     0.368418008         0.368418008         0.368418008
+S     0.881326020         0.381325990         0.118674003
+S     0.381325990         0.118674003         0.881326020
+S     0.118674003         0.881326020         0.381325990
+S     0.618673980         0.618673980         0.618673980
+
+K_POINTS {automatic}
+6  6  6  0  0  0

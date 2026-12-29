@@ -1,0 +1,56 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'CaSiPt'
+/
+&SYSTEM
+	ibrav=0
+	nat=12
+	ntyp=3
+	ecutwfc= 67
+	ecutrho= 536
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+6.3848099709         0.0000000000         0.0000000000
+0.0000000000         6.3848099709         0.0000000000
+0.0000000000         0.0000000000         6.3848099709
+
+ATOMIC_SPECIES
+Ca 40.078      Ca.rel-pbe-spn-kjpaw_psl.1.0.0.UPF
+Si 28.0855     Si.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+Pt 195.084     Pt.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Ca     0.624776006         0.375223994         0.875223994
+Ca     0.375223994         0.875223994         0.624776006
+Ca     0.124775998         0.124775998         0.124775998
+Ca     0.875223994         0.624776006         0.375223994
+Si     0.169255003         0.330745012         0.669255018
+Si     0.669255018         0.169255003         0.330745012
+Si     0.330745012         0.669255018         0.169255003
+Si     0.830744982         0.830744982         0.830744982
+Pt     0.579478025         0.920521975         0.079478003
+Pt     0.079478003         0.579478025         0.920521975
+Pt     0.420522004         0.420522004         0.420522004
+Pt     0.920521975         0.079478003         0.579478025
+
+K_POINTS {automatic}
+5  5  5  0  0  0

@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'AlPt'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 60
+	ecutrho= 480
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+4.9174489975         0.0000000000         0.0000000000
+0.0000000000         4.9174489975         0.0000000000
+0.0000000000         0.0000000000         4.9174489975
+
+ATOMIC_SPECIES
+Al 26.981539   Al.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+Pt 195.084     Pt.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Al     0.844017029         0.844017029         0.844017029
+Al     0.655982971         0.155983001         0.344016999
+Al     0.344016999         0.655982971         0.155983001
+Al     0.155983001         0.344016999         0.655982971
+Pt     0.154866993         0.154866993         0.154866993
+Pt     0.345133007         0.845133007         0.654866993
+Pt     0.654866993         0.345133007         0.845133007
+Pt     0.845133007         0.654866993         0.345133007
+
+K_POINTS {automatic}
+7  7  7  0  0  0

@@ -1,0 +1,49 @@
+&CONTROL
+	calculation = 'scf'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'SrGePt'
+/
+&SYSTEM
+	ibrav=0
+	nat=12
+	ntyp=3
+	ecutwfc= 63
+	ecutrho= 504
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+/
+CELL_PARAMETERS {angstrom}
+6.670718793   0.000000000   0.000000000
+0.000000000   6.670718793   0.000000000
+0.000000000   0.000000000   6.670718793
+
+ATOMIC_SPECIES
+Sr 87.62       Sr.rel-pbe-spn-kjpaw_psl.1.0.0.UPF
+Ge 72.64       Ge.rel-pbe-dn-kjpaw_psl.1.0.0.UPF
+Pt 195.084     Pt.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+Sr            0.1332047276        0.1332047276        0.1332047276
+Sr            0.3667952575        0.8667952576        0.6332047427
+Sr            0.6332047427        0.3667952575        0.8667952576
+Sr            0.8667952576        0.6332047427        0.3667952575
+Ge            0.1652713004        0.3347287147        0.6652712855
+Ge            0.3347287147        0.6652712855        0.1652713004
+Ge            0.6652712855        0.1652713004        0.3347287147
+Ge            0.8347287148        0.8347287148        0.8347287148
+Pt            0.5818240384        0.9181759619        0.0818240313
+Pt            0.9181759619        0.0818240313        0.5818240384
+Pt            0.0818240313        0.5818240384        0.9181759619
+Pt            0.4181759618        0.4181759618        0.4181759618
+
+
+K_POINTS {automatic}
+5  5  5  0  0  0

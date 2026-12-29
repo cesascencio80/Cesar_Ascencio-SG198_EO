@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'GaPt'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 66
+	ecutrho= 528
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+4.9729409218         0.0000000000         0.0000000000
+0.0000000000         4.9729409218         0.0000000000
+0.0000000000         0.0000000000         4.9729409218
+
+ATOMIC_SPECIES
+Ga 69.723      Ga.rel-pbe-dnl-kjpaw_psl.1.0.0.UPF
+Pt 195.084     Pt.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Ga     0.658429980         0.158429995         0.341569990
+Ga     0.158429995         0.341569990         0.658429980
+Ga     0.341569990         0.658429980         0.158429995
+Ga     0.841570020         0.841570020         0.841570020
+Pt     0.360273987         0.860274017         0.639725983
+Pt     0.860274017         0.639725983         0.360273987
+Pt     0.639725983         0.360273987         0.860274017
+Pt     0.139725998         0.139725998         0.139725998
+
+K_POINTS {automatic}
+7  7  7  0  0  0

@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'SiNi'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 112
+	ecutrho= 896
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+4.5036940575         0.0000000000         0.0000000000
+0.0000000000         4.5036940575         0.0000000000
+0.0000000000         0.0000000000         4.5036940575
+
+ATOMIC_SPECIES
+Si 28.0855     Si.rel-pbesol-n-kjpaw_psl.1.0.0.UPF
+Ni 58.6934     Ni.rel-pbesol-spn-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Si     0.653169990         0.153170004         0.346830010
+Si     0.153170004         0.346830010         0.653169990
+Si     0.346830010         0.653169990         0.153170004
+Si     0.846830010         0.846830010         0.846830010
+Ni     0.350495994         0.850495994         0.649504006
+Ni     0.850495994         0.649504006         0.350495994
+Ni     0.649504006         0.350495994         0.850495994
+Ni     0.149504006         0.149504006         0.149504006
+
+K_POINTS {automatic}
+7  7  7  0  0  0

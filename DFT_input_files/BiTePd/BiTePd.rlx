@@ -1,0 +1,56 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'BiTePd'
+/
+&SYSTEM
+	ibrav=0
+	nat=12
+	ntyp=3
+	ecutwfc= 67
+	ecutrho= 536
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+6.7566328049         0.0000000000         0.0000000000
+0.0000000000         6.7566328049         0.0000000000
+0.0000000000         0.0000000000         6.7566328049
+
+ATOMIC_SPECIES
+Bi 208.9804    Bi.rel-pbe-dn-kjpaw_psl.1.0.0.UPF
+Te 127.6       Te.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+Pd 106.42      Pd.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Bi     0.368339002         0.368339002         0.368339002
+Bi     0.131660998         0.631660998         0.868339002
+Bi     0.868339002         0.131660998         0.631660998
+Bi     0.631660998         0.868339002         0.131660998
+Te     0.627026021         0.627026021         0.627026021
+Te     0.872973979         0.372974008         0.127026007
+Te     0.127026007         0.872973979         0.372974008
+Te     0.372974008         0.127026007         0.872973979
+Pd     0.004828000         0.004828000         0.004828000
+Pd     0.495171994         0.995172024         0.504827976
+Pd     0.504827976         0.495171994         0.995172024
+Pd     0.995172024         0.504827976         0.495171994
+
+K_POINTS {automatic}
+5  5  5  0  0  0

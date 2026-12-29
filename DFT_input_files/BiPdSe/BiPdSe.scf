@@ -1,0 +1,49 @@
+&CONTROL
+	calculation = 'scf'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'BiPdSe'
+/
+&SYSTEM
+	ibrav=0
+	nat=12
+	ntyp=3
+	ecutwfc= 82
+	ecutrho= 656
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+/
+CELL_PARAMETERS {angstrom}
+6.540871668   0.000000000   0.000000000
+0.000000000   6.540871668   0.000000000
+0.000000000   0.000000000   6.540871668
+
+ATOMIC_SPECIES
+Bi 208.9804    Bi.rel-pbe-dn-kjpaw_psl.1.0.0.UPF
+Pd 106.42      Pd.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+Se 78.96       Se.rel-pbe-dn-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+Bi            0.1282895779        0.6282895779        0.8717104222
+Bi            0.6282895779        0.8717104222        0.1282895779
+Bi            0.8717104222        0.1282895779        0.6282895779
+Bi            0.3717104221        0.3717104221        0.3717104221
+Pd            0.4852112637        0.9852112637        0.5147887363
+Pd            0.9852112637        0.5147887363        0.4852112637
+Pd            0.5147887363        0.4852112637        0.9852112637
+Pd            0.0147887483        0.0147887483        0.0147887483
+Se            0.8787517106        0.3787517106        0.1212482895
+Se            0.3787517106        0.1212482895        0.8787517106
+Se            0.1212482895        0.8787517106        0.3787517106
+Se            0.6212482895        0.6212482895        0.6212482895
+
+
+K_POINTS {automatic}
+5  5  5  0  0  0

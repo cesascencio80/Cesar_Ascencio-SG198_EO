@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'BeAu'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 63
+	ecutrho= 504
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+4.7235660553         0.0000000000         0.0000000000
+0.0000000000         4.7235660553         0.0000000000
+0.0000000000         0.0000000000         4.7235660553
+
+ATOMIC_SPECIES
+Be 9.012182    Be.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+Au 196.96657   Au.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Be     0.153453007         0.346547008         0.653452992
+Be     0.346547008         0.653452992         0.153453007
+Be     0.653452992         0.153453007         0.346547008
+Be     0.846547008         0.846547008         0.846547008
+Au     0.844944000         0.655056000         0.344944000
+Au     0.655056000         0.344944000         0.844944000
+Au     0.344944000         0.844944000         0.655056000
+Au     0.155056000         0.155056000         0.155056000
+
+K_POINTS {automatic}
+7  7  7  0  0  0

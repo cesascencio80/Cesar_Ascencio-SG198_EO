@@ -1,0 +1,56 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'LaSiIr'
+/
+&SYSTEM
+	ibrav=0
+	nat=12
+	ntyp=3
+	ecutwfc= 112
+	ecutrho= 896
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+6.4319062233         0.0000000000         0.0000000000
+0.0000000000         6.4319062233         0.0000000000
+0.0000000000         0.0000000000         6.4319062233
+
+ATOMIC_SPECIES
+La 138.90547   La.rel-pbe-spfn-kjpaw_psl.1.0.0.UPF
+Si 28.0855     Si.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+Ir 192.217     Ir.rel-pbe-n-kjpaw_psl.0.2.3.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+La     0.134758994         0.865240991         0.365240991
+La     0.865240991         0.365240991         0.134758994
+La     0.634759009         0.634759009         0.634759009
+La     0.365240991         0.134758994         0.865240991
+Si     0.659618974         0.840381026         0.159619004
+Si     0.159619004         0.659618974         0.840381026
+Si     0.840381026         0.159619004         0.659618974
+Si     0.340380996         0.340380996         0.340380996
+Ir     0.073360004         0.426640004         0.573360026
+Ir     0.573360026         0.073360004         0.426640004
+Ir     0.926639974         0.926639974         0.926639974
+Ir     0.426640004         0.573360026         0.073360004
+
+K_POINTS {automatic}
+5  5  5  0  0  0

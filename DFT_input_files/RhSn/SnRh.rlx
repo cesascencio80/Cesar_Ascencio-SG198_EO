@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'SnRh'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 81
+	ecutrho= 648
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+5.2130122185         0.0000000000         0.0000000000
+0.0000000000         5.2130122185         0.0000000000
+0.0000000000         0.0000000000         5.2130122185
+
+ATOMIC_SPECIES
+Sn 118.71      Sn.rel-pbesol-dn-kjpaw_psl.1.0.0.UPF
+Rh 102.9055    Rh.rel-pbesol-spn-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Sn     0.839791000         0.839791000         0.839791000
+Sn     0.660209000         0.160209000         0.339791000
+Sn     0.339791000         0.660209000         0.160209000
+Sn     0.160209000         0.339791000         0.660209000
+Rh     0.143522993         0.143522993         0.143522993
+Rh     0.356476992         0.856477022         0.643522978
+Rh     0.643522978         0.356476992         0.856477022
+Rh     0.856477022         0.643522978         0.356476992
+
+K_POINTS {automatic}
+6  6  6  0  0  0

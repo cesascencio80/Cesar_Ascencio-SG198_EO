@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'ReSi'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 81
+	ecutrho= 648
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+4.8052248955         0.0000000000         0.0000000000
+0.0000000000         4.8052248955         0.0000000000
+0.0000000000         0.0000000000         4.8052248955
+
+ATOMIC_SPECIES
+Re 186.207     Re.rel-pbe-spn-kjpaw_psl.1.0.0.UPF
+Si 28.0855     Si.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Re     0.865920007         0.634079993         0.365920007
+Re     0.634079993         0.365920007         0.865920007
+Re     0.365920007         0.865920007         0.634079993
+Re     0.134079993         0.134079993         0.134079993
+Si     0.155699998         0.344300002         0.655700028
+Si     0.344300002         0.655700028         0.155699998
+Si     0.655700028         0.155699998         0.344300002
+Si     0.844299972         0.844299972         0.844299972
+
+K_POINTS {automatic}
+7  7  7  0  0  0

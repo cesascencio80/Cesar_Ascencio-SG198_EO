@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'GeRh'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 81
+	ecutrho= 648
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+4.9258661270         0.0000000000         0.0000000000
+0.0000000000         4.9258661270         0.0000000000
+0.0000000000         0.0000000000         4.9258661270
+
+ATOMIC_SPECIES
+Ge 72.64       Ge.rel-pbesol-dn-kjpaw_psl.1.0.0.UPF
+Rh 102.9055    Rh.rel-pbesol-spn-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Ge     0.162983999         0.337015986         0.662984014
+Ge     0.337015986         0.662984014         0.162983999
+Ge     0.662984014         0.162983999         0.337015986
+Ge     0.837015986         0.837015986         0.837015986
+Rh     0.873408020         0.626591980         0.373407990
+Rh     0.626591980         0.373407990         0.873408020
+Rh     0.373407990         0.873408020         0.626591980
+Rh     0.126591995         0.126591995         0.126591995
+
+K_POINTS {automatic}
+7  7  7  0  0  0

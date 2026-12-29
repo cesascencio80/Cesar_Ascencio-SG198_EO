@@ -1,28 +1,15 @@
-# Metallic Electro-Optic Effects in SG198 Topological Chiral Crystals
+# Metallic Electro-Optic Effects in Topological Chiral Crystals
 
-This repository accompanies the manuscript:
+This repository accompanies the paper:
 
-**“Metallic Electro-Optic Effects in Topological Chiral Crystals”**  
-C. O. Ascencio, D. J. P. de Sousa, and Tony Low
+> C. O. Ascencio, D. J. P. de Sousa, and Tony Low, "Metallic Electro-Optic Effects in Topological Chiral Crystals," Phys. Rev. B **114**, 175413 (2026).
 
-The repository will contain electronic band structures and electro-optic response data for the 37 nonmagnetic materials belonging to space group 198 examined in the manuscript.
+It provides the data supporting the findings of the paper, for 37 nonmagnetic materials in space group 198.
 
-## Data
+| Folder | Description | Status |
+|---|---|---|
+| [`DFT_input_files`](DFT_input_files) | Density functional theory (Quantum ESPRESSO) input files | 36 of 37 materials; RhSi to be added |
+| [`Wannier_Hamiltonians`](Wannier_Hamiltonians) | Wannier Hamiltonians and Wannier90 input files | Hamiltonian for RhSi; the other 36 to be added |
+| [`Figure_data`](Figure_data) | Numerical data underlying the figures | Available |
 
-For each material, the repository will include:
-
-- Relativistic electronic band structure
-- Energy-dependent Berry curvature dipole $\mathbf{D}$
-- Energy-dependent gyrotropic magnetic tensor $\mathbf{K}$
-- Energy-dependent magnetoelectric electro-optic tensor $\mathbf{G}$
-- Energy-dependent electric Drude tensor $\mathbf{V}$
-- Fermi-level tensor coefficients
-- Critical electric fields $E_{0c}^{E}$ and $E_{0c}^{B}$
-
-## Status
-
-This repository is currently under construction. Data will be added material by material.
-
-## Citation
-
-Citation information will be added after publication of the manuscript.
+Each folder has a README that describes its files.

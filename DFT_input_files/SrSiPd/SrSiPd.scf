@@ -1,0 +1,49 @@
+&CONTROL
+	calculation = 'scf'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'SrSiPd'
+/
+&SYSTEM
+	ibrav=0
+	nat=12
+	ntyp=3
+	ecutwfc= 66
+	ecutrho= 528
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+/
+CELL_PARAMETERS {angstrom}
+6.561028012   0.000000000   0.000000000
+0.000000000   6.561028012   0.000000000
+0.000000000   0.000000000   6.561028012
+
+ATOMIC_SPECIES
+Sr 87.62       Sr.rel-pbe-spn-kjpaw_psl.1.0.0.UPF
+Si 28.0855     Si.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+Pd 106.42      Pd.rel-pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+Sr            0.6284772486        0.3715227214        0.8715227514
+Sr            0.3715227214        0.8715227514        0.6284772486
+Sr            0.1284772636        0.1284772636        0.1284772636
+Sr            0.8715227514        0.6284772486        0.3715227214
+Si            0.1629491252        0.3370508898        0.6629491402
+Si            0.6629491402        0.1629491252        0.3370508898
+Si            0.3370508898        0.6629491402        0.1629491252
+Si            0.8370508598        0.8370508598        0.8370508598
+Pd            0.5901071085        0.9098928915        0.0901071015
+Pd            0.0901071015        0.5901071085        0.9098928915
+Pd            0.4098928915        0.4098928915        0.4098928915
+Pd            0.9098928915        0.0901071015        0.5901071085
+
+
+K_POINTS {automatic}
+5  5  5  0  0  0

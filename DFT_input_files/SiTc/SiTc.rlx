@@ -1,0 +1,51 @@
+&CONTROL
+	calculation = 'vc-relax'
+	restart_mode = 'from_scratch'
+	outdir = './tempdir/'
+	pseudo_dir = './'
+	prefix = 'SiTc'
+/
+&SYSTEM
+	ibrav=0
+	nat=8
+	ntyp=2
+	ecutwfc= 94
+	ecutrho= 752
+	occupations='smearing'
+	smearing='mv'
+	degauss=0.002
+	noncolin=.true.
+	lspinorb=.true.
+/
+&ELECTRONS
+	conv_thr=1.0D-9
+	mixing_beta=0.3D0
+/
+&IONS
+	bfgs_ndim=3
+/
+&CELL
+	cell_dofree ='all' 
+/
+CELL_PARAMETERS {angstrom}
+4.7851090431         0.0000000000         0.0000000000
+0.0000000000         4.7851090431         0.0000000000
+0.0000000000         0.0000000000         4.7851090431
+
+ATOMIC_SPECIES
+Si 28.0855     Si.rel-pbe-n-kjpaw_psl.1.0.0.UPF  
+Tc 98.000      Tc.rel-pbe-spn-kjpaw_psl.0.3.0.UPF
+
+ATOMIC_POSITIONS {crystal}
+
+Si     0.655193985         0.155193999         0.344805986
+Si     0.155193999         0.344805986         0.655193985
+Si     0.344805986         0.655193985         0.155193999
+Si     0.844806015         0.844806015         0.844806015
+Tc     0.364944994         0.864944994         0.635055006
+Tc     0.864944994         0.635055006         0.364944994
+Tc     0.635055006         0.364944994         0.864944994
+Tc     0.135055006         0.135055006         0.135055006
+
+K_POINTS {automatic}
+7  7  7  0  0  0
